@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chào mừng đến với trang web của tui</title>
+    <style>
+        /* 1. Thanh tiêu đề*/
+        body {
+            background-color: #fffac0; /* Vàng nhạt */
+            background-image: url('https://i.pinimg.com/736x/7f/1e/6e/7f1e6ead412ae28f0b2822b7328898b7.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: 95%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 2. Logo */
+        header {
+            background-color: #8b0000;
+            width: 95%;
+            padding: 20px 0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            border: 2px solid white;
+            box-shadow: 0 0 15px white;
+        }
+
+        .logo-g {
+            background: white;
+            color: #8b0000;
+            font-size: 30px;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            color: white;
+            margin: 0;
+            flex-grow: 1;
+            text-align: center;
+            padding-right: 75px; /* Cân bằng lại với khoảng trống của logo */
+            text-shadow: 0 0 15px rgba(255,255,255,0.8);
+            letter-spacing: 1px;
+        }
+
+        /* 3. THANH MENU */
+        nav {
+            background-color: #ffecc9;
+            width: 95%;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); /* Phát sáng đỏ theo yêu cầu */
+            position: sticky; /* Giữ menu khi cuộn chuột */
+            top: 10px;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li { position: relative; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #8b0000;
+            font-weight: bold;
+            padding: 15px 25px;
+            display: block;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hiệu ứng nổi lên khi di chuột */
+        nav ul li:hover > a {
+            background-color: white;
+            transform: translateY(-5px);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* "Lựa chọn" */
+        .dropdown {
+            display: none;
+            position: absolute;
+            background: #ffffff;
+            min-width: 250px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .dropdown a {
+            color: #333 !important;
+            padding: 12px 20px !important;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95em;
+        }
+
+        .dropdown a:hover {
+            background-color: #fff0f0 !important;
+            color: #8b0000 !important;
+        }
+
+        nav ul li:hover .dropdown { display: block; }
+
+        /* 4. Ô nội dung có viền */
+        .content-grid {
+            width: 95%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 25px;
+            border-radius: 20px;
+            /* Phát sáng đa màu Pastel */
+            box-shadow: 0 0 15px #ffd1dc, 0 0 25px #b2e2f2, 0 0 15px #dec2f0; 
+            border: 2px solid white;
+            transition: 0.3s;
+        }
+        
+        .box:hover {
+            transform: scale(1.01);
+        }
+
+        .box h2 {
+            margin-bottom: 15px;
+        }
+
+        .img-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .img-container img {
+            width: 48%; 
+            height: 280px; 
+            object-fit: cover;
+            border-radius: 12px; 
+            border: 3px solid #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 5. FORM GÓP Ý */
+        .feedback-section {
+            width: 95%; 
+            max-width: 600px;
+            background: white; 
+            margin: 50px 0;
+            padding: 35px; 
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feedback-section input, .feedback-section textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: #8b0000; 
+            color: white;
+            border: none; 
+            padding: 15px; 
+            width: 100%;
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background-color: #ff0000;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+        }
+
+        /* 6. FOOTER */
+        footer {
+            width: 100%; 
+            background-color: #660000;
+            color: white; 
+            text-align: center;
+            padding: 30px 0; 
+            margin-top: 30px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        footer p { margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-g">G</div>
+        <h1>ÁO DÀI - DI SẢN VĂN HÓA VIỆT</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#">Giới thiệu</a></li>
+            <li>
+                <a href="#">Lựa chọn ▾</a>
+                <div class="dropdown">
+                    <a href="#nguon-goc">1. Nguồn gốc</a>
+                    <a href="#van-hoa">2. Áo dài trong văn hóa Việt</a>
+                    <a href="#am-nhac">3. Âm nhạc</a>
+                    <a href="#video">4. Video</a>
+                </div>
+            </li>
+            <li><a href="https://www.facebook.com/huong.giang.47722?locale=vi_VN" target="_blank">Về tôi</a></li>
+            <li><a href="https://ngoccs.edu.vn/" target="_blank">Người hướng dẫn</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-grid">
+        <div class="box" id="nguon-goc">
+            <h2 style="color: #8b0000; text-align: center;">1. Nguồn gốc</h2>
+            <p>Áo dài là trang phục truyền thống của người Việt, gắn liền với lịch sử và văn hóa dân tộc. Áo dài thể hiện nét đẹp duyên dáng, tinh tế của người phụ nữ. Trang phục được may từ các loại vải mềm mại như lụa, gấm hoặc tơ tằm, tạo nên vẻ thanh thoát và trang nhã.</p>
+            <div class="img-container">
+                <img src="https://sohanews.sohacdn.com/160588918557773824/2023/1/27/photo-1-16748023000321490462132.jpeg" alt="Áo dài nữ">
+                <img src="https://i.pinimg.com/736x/d1/ee/37/d1ee37d2093d9cb0fca00a3300fc7208.jpg" alt="Áo dài nam">
+            </div>
+        </div>
+
+        <div class="box" id="van-hoa">
+            <h2 style="color: #8b0000; text-align: center;">2. Áo dài trong văn hóa Việt</h2>
+            <p>Áo dài không chỉ là một trang phục thông thường mà đã trở thành biểu tượng văn hóa gắn liền với niềm tự hào dân tộc. Trong nhiều thế kỷ, áo dài đã trở thành quốc hồn quốc túy, được mặc trong các dịp trang trọng như lễ hội, cưới hỏi, các buổi ngoại giao. Áo dài giữ một vị thế quan trọng, là biểu tượng của sự thanh lịch và tinh thần dân tộc.</p>
+            <div class="img-container">
+                <img src="https://cdn.giaoducthoidai.vn/images/2f66ecb0e9b2899005c3cf04a3efc6c70a108f960402bfa7ed9295093a4c1b8fe5553695fcb543e806cb7c7c2536535f/ao-dai-1.jpg" alt="Áo dài nữ">
+                <img src="https://cdnphoto.dantri.com.vn/IRA_ym_RjA7OO2UYVB94slGvFsY=/2025/09/21/duc-phuc-13jpg-1758453910727.jpg" alt="Áo dài nam">
+            </div>
+        </div>
+
+        <div class="box" id="am-nhac">
+            <h2 style="color: #8b0000; text-align: center;">3. Âm nhạc</h2>
+            <p style="text-align: center; font-style: italic;">Câu nói của hoa hậu Khánh Vân về áo dài Việt Nam::</p>
+            <audio controls style="width: 100%;">
+                <source src="khanhvan.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="box" id="video">
+            <h2 style="color: #8b0000; text-align: center;">4. Video</h2>
+            <video controls style="width: 100%; border-radius: 10px; background: #000;">
+                <source src="Videoaodai.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div class="feedback-section">
+        <h2 style="color: #8b0000; text-align: center; margin-bottom: 20px;">ĐÓNG GÓP Ý KIẾN</h2>
+        <form action="#">
+            <input type="text" placeholder="Họ và tên" required>
+            <input type="text" placeholder="Lớp" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Lời góp ý của bạn..." rows="5" required></textarea>
+            <button type="submit">👉 Gửi góp ý</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>👇 Liên hệ với tớ qua đây</p>
+        <p><strong>©️TÁC GIẢ:</strong> Nguyễn Hương Giang 💗</p>
+        <p>📍 Lớp 12A1 - THPT NBK - Gia Lai</p>
+        <p>📧 Email: hgiang5928@gmail.com</p>
+    </footer>
+
+</body>
+</html>
